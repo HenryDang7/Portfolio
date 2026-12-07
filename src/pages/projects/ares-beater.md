@@ -1,0 +1,2 @@
+# Optimizing ARES Combat Robot Weapon
+Over the course of about four months, I spearheaded the efforts of optimizing the ARES Egg Beater Weapon as a part of the MIT Combat Robotics Club. This processes involved a lot of research and application of foundational principles ranging from statics to material science.
