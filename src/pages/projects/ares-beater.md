@@ -2,12 +2,30 @@
 # Optimizing ARES Combat Robot Weapon
 Over the course of about four months, I worked on optimizing and manufacturing the ARES Egg Beater Weapon as a part of the [MIT Combat Robotics Club](https://web.mit.edu/combatrobotics/www/index.html). This processes involved a lot of research and application of foundational principles ranging from statics to material science. It was also a great documentation exercise as I plan to streamline the manufacturing process for new members of the club learning CNC machining.
 # Summary
-Before continuing into all of the *boring* details about this project, let's do a quick stimulating overview!
+Before continuing into all of the *boring* details about this project, let's do a quick stimulating overview! If you want to know more about my thought process(es) behind my work, you can view the detailed sections [below](#the-challenge)!
 
-Starting in June of 2026, I optimized the ARES beater reduce the maximum stress seen by ~20% while sacrificing ~4% of the weapon's mass moment of inertia. While reducing the MOI can be seen as a negative change since that means we get to store less energy at max speed, it also means that our spin-ups are faster *(which we have seen to be advantageous for multiple fights)*.
-[Insert FEA Tests of Before and After ]
+Starting in June of 2026, I optimized the design of the ARES beater to reduce the maximum stress seen by ~20% while only sacrificing ~4% of the weapon's mass moment of inertia. While reducing the MOI can be seen as a negative change since that means we get to store less energy at max speed, it also meant that our spin-ups are faster *(which we concluded to be more advantageous for fights)*.
+[Insert FEA Tests of Before and After]
 
-Okay, now with that brief overview, let's go more into detail.
+Using this simple FEA simulation as validation *(the load values are calculated using an estimate of the max force over the dynamic period of impact)*, the next step was to streamline the manufacturing process. While we did try to outsource the part *(and have for the previous year)*, the cheapest cost to do so at the time was around $1,000 *(accounting for tariffs, hardness validation, and different manufacturing operations)*.
+
+Even though it would have been easy to just outsource the part and have it ready within a month, I believed that there was merit to manufacturing it ourselves; namely, it teaches a lot of cool fabrication principles and allowed me to showcase the **awesomeness** of combat robotics to new members *(It also costed a tenth of the price :D)*!
+
+With that in mind, I started the arduous process of a 12-hour, four operation CNC program, trying to reduce datum wherever I can—which taught me a lot of machining principles.
+[Insert GIFs and Images of CNC Machining]
+
+Once the initial shape was done, the next thing to do was to heat treat the part! The tool steel stock we bought came annealed *(soft)*, and needed to be hardened to reach maximum impact-strength. Now, I'm kind of a noob when it comes to anything materials related, so this process took a lot of research and validation from people who I know knew a lot about materials.
+
+That being said, we settled on a process that austenitized the beater, quenched it, and then followed it with two tempering cycles to make sure all of the converted martensite is stable.
+[Insert GIFs and Images of Hardening]
+
+After the hardening process, I took the beater to the [MIT Breakerspace](https://dmse.mit.edu/education/dmse-breakerspace) to 
+
+Finally, I took the part back to the CNC mill to do some post
+
+Oh, did I mention that I had to make **two** of them? Yeah, it wasn't a fun semester *(jk, I learned a LOT)*; on the bright side, the second one was **twice** as fast to produce and, in my opinion, was higher quality. I guess the second time is always better :)
+
+Okay, now with that brief overview, let's go more into detail:
 # The Challenge
 The reason why I emphasize "optimizing" is because ARES, the 30lb combat robot, already has a heavy-hitting weapon. However, during our March competition in 2026, we had matches that broke two beaters back-to-back.
 [Insert GIF of Termigator Fight (NE 0:44)](https://brettzone.nhrl.io/brettZone/v2/f/W-4?tournamentID=nhrl_apr26_30lb&bot=ares)
