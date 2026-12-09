@@ -26,6 +26,7 @@ Finally, I took the part back to the CNC mill to do some post-hardening machinin
 [Insert Images of Post-Hardening Machining]
 
 Oh, did I mention that I had to make **two** of them? Yeah, it wasn't a fun semester *(jk, I learned a LOT)*; on the bright side, the second one was **twice** as fast to produce and, in my opinion, was higher quality. I guess the second time is always better :)
+[Insert Image of Two Beaters]
 
 Okay, now with that brief overview, let's go more into detail; if you want to see results and fruits of my labor, feel free to scroll down!
 # The Challenge
@@ -38,40 +39,44 @@ Post competition, we analyzed the beater and reviewed the footage where both of 
 Upon closer inspection of the broken beater on the ride home, the grain structure near the fracture indicates that the part was not through hardened correctly; there are non-uniform tessellations, which mean that some regions are harder/more brittle than others. While hardness is not a primary measurement we care about for impacts, it is a really good proxy for toughness—especially for the type of tool steel that we use. That being said though, we couldn't conclude that the uneven hardness was the only cause for the fractures.
 [Insert Close-Up of Fracture]
 
-In the match against Termigator, the collision that broke the beater is, no doubt, one of the heaviest hits ARES has ever seen. The energy exhibited by the impact is estimated to be in the magnitude of ~7,000 Joules *(Roughly calculated by doubling the amount of energy that the ARES beater stores on average)*. For context, this is slightly more energy thana bowling ball being dropped from a 30-story building. At those energies, minor manufacturing defects, while still having some effect, can be overshadowed by geometric weaknesses.
+In the match against Termigator, the collision that broke the beater is, no doubt, one of the heaviest hits ARES has ever seen. The energy exhibited by the impact is estimated to be in the magnitude of ~7,000 Joules *(Roughly calculated by doubling the amount of energy that the ARES beater stores on average)*. For context, this is slightly more energy than a bowling ball being dropped from a 30-story building. At those energies, minor manufacturing defects, while still having some effect, can be overshadowed by geometric weaknesses.
 
-Taking a look at a quick and simple FEA analysis *(Using 400kN as a static load just to see the distribution)*, which cover all sorts of impact along the edge of the beater, we can see that a lot of the predicted stress is concentrated near the front two fillets, which roughly match with the real-life fractures. This tells me that our very simple model has some real-life accuracy despite being very rudimentary.
+Taking a look at a quick and simple FEA analysis *(Using 400kN as a static load to see the distribution)*, which cover all sorts of impact along the edge of the beater, we can see that a lot of the predicted stress is concentrated near the front two fillets, which roughly match with the real-life fractures. This tells me that our very simple model has some real-life accuracy despite being very rudimentary.
 # Optimization
 ## Requirements and Constraints
 Using the FEA model as a baseline test *(Looking back, I think that a dynamic FEA simulation would be a more accurate model since I wouldn't have to estimate a static load)*, I went through countless iterations attempting to distribute the stress seen in that region throughout the rest of the part. Going back to statics *(thank you [2.001](https://meche.mit.edu/featured-classes/mechanics-and-materials-i))*, I know that internal stresses propagate throughout the material, but tend to gather in material discontinuities *(i.e. sharp corners where material abruptly stops)*. One way to reduce this concentration is to *smooth* out the discontinuity *(i.e. introducing a fillet or enlarging the fillet)*.
 
 For this part, however, the design choice wasn't as easy as just increasing the original fillet radius as there are other constraints to account for. Speaking to the rest of the ARES sub-team, we all agreed that our priorities were to maintain the same weight, effective volume envelope when spun, and rake angle. That being said, there were other parameters that were more flexible; namely, the mass moment of inertia *(MOI)* was an interesting one. Lowering this meant faster spin-up times *($\tau = I\alpha$)* at the cost of lowering maximum total energy stored at full spin-up.
 
-However, reviewing more match footage shows that there are rare instances where we have the chance to spin up to max and deliver a hit to our opponent. More often than not, ARES delivers back-to-back hits, meaning that a faster spin-up is advantageous. Either way, we would like to prioritize those three properties while a change in others were acceptable.
-
+However, reviewing more match footage shows that there are rare instances where we have the chance to spin up to max and deliver a hit to our opponent. More often than not, ARES delivers back-to-back hits, meaning that a faster spin-up is advantageous. Either way, we would like to prioritize those three properties while deviations in others were acceptable.
 ## Design Change Approach
 But, what did this mean in terms of actual geometry change? Instead of modifying part dimensions arbitrarily until specs were met, I employed a different method. My approach assumes that a parametric feature *(i.e. a fillet)* can be assigned a value that represents its effectiveness at reducing stress.
 
 For documentation purposes, we can define $C = \frac{\Delta\sigma}{\Delta d}$ where $\Delta\sigma$ is the change in stress seen at the extreme and $\Delta d$ is the change in parameter. This means that a more negative $C$ value would indicate a greater ratio of reduced stress vs change in dimension, which I proportionally correlated to an increase in mass. In other words, it gave me a measurement to quantify how much a change deviates from the current design and what its effect on stress seen is.
 
-Though this metric is flawed in that (1) it assumes perfect material conditions and (2) it assumes that all $\Delta d$ results in the same $\Delta m$ *(change in mass)*, it was a quick way for me to compare changes to the original beater and rank them based on "effectiveness" *(using small $\Delta d$)*.
+Though this metric is flawed in that (1) it assumes perfect material conditions and (2) it assumes that all $\Delta d$ results in the same $\Delta m$ *(change in mass)*, it was a quick way for me to compare changes to the original beater and rank them based on "effectiveness" *(at least when using small $\Delta d$ so that flaw #2 is minimized)*.
 
-Using this system, I went through relevant dimensions and ranked each one based on this $C$ value using a $\Delta d$ of 0.1". After each iteration, I would redo this calculation and ranking. Eventually, changing the front fillets proved to be less effective than adding more material near the bore *(i.e. there was a more optimal change at some fillet radius)*.
+Using this system, I went through relevant dimensions and ranked each one based on this $C$ value using a $\Delta d$ of 0.1". After each iteration, I would redo this calculation and ranking. Eventually, changing the front fillets proved to be less effective than adding more material near the bore *(i.e. there was a more optimal change at some fillet radius, $d$)*.
 
-After about 30 iterations, I settled on a design that reduced the max stress seen by about 20% compared to the original. I stopped at ~30 iterations because I most parameters started getting similar $C$ values *(i.e. changing any dimensions would have the same effect as another)*, which indicated a local minimum *(like performing a gradient descent)*.
+After about 30 iterations, I settled on a design that reduced the max stress seen by about 20% compared to the original. I stopped at ~30 iterations because most parameters started getting similar $C$ values *(i.e. changing any dimensions would have the same effect as another)*, which indicated a local minimum *(like performing a gradient descent)*.
 
-Once the front was optimized *(and verified)*, the back needed some modifications for rebalancing the center of mass to be coaxial with the two bores. I opted to shift geometry further away from the bores to maximize change in MOI per unit of mass *(scaling with $r^2$)*, employing the same method.
+Once the front was optimized *(and verified)*, the back needed some modifications for rebalancing the center of mass to be coaxial with the two bores. I opted to shift geometry further away from the bores to maximize change in MOI per unit of mass *(scaling with $r^2$)*, employing the same method. Since a lot of the changes weren't adding weight and instead redistributing them, this also meant that weight was used more effectively for MOI *(thus, meaning a decrease in weight was possible!)*.
 
-This approach of changing parameters based on output sensitivity helped me guide my design optimizations instead of spending hours validating trial and error with FEA. It also ensured that the parts I did change were meaningful and reduced the risk of impacting other properties.
+This approach of changing parameters based on output sensitivity helped me guide my design optimizations instead of spending hours validating trial and error with FEA. It also ensured that the parts I did change were meaningful and reduced the risk of impacting other properties. I later learned that this method is actually a real approach used in industry *(often called FEA Sensitivity Analysis)*.
 
-In the end, I was able to reduce the simulated max stress from ~3.66 GPa to ~2.95 GPa when using 400kN as a static load—around a 19.3% decrease. Looking at the other notable properties of the beater, we also observe some changes:
-* The weight went from 6.93 lbs to 6.81 lbs *(~1.8% decrease)*
+In the end, I was able to reduce the simulated max stress from ~3.66 GPa to ~2.95 GPa when using 400kN as a static load—around a 19.3% decrease. Looking at the other notable properties of the beater, we can also observe some more changes:
+* The total weight went from 6.93 lbs to 6.81 lbs *(~1.8% decrease)*
 * MOI about the bores went from 28.45 in$^2$ lb to 27.53 in$^2$ lb *(~3.2% decrease)*
 * Volume envelope when spun stayed the same
 * Rake angle stayed the same
 
+Though, at such small percentages *(<5%)*, it is unlikely that these properties will change much in real life. My reasoning for this is because deviations at around 2% can be attributed to the manufacturing process and/or dimension error stack-up. Plus, this beater is going to see major chipping and removal of material just by being used in such high-impact environments. That being said, I was pretty happy with these results and presented my findings in a critical design review *(CDR)* to the rest of the ARES sub team.
 
-# Verifying Hardness
+With confirmation and tons of support from others, it was time to move on to the manufacturing stage!
+# Manufacturing
+## Approach
+It'
+## Verifying Hardness
 Make sure to sand off the surface of the part to remove the small oxidized layer. This is usually softer since the loss of carbon correlates to a softer alloy.
 
 # Future Steps
