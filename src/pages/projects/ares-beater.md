@@ -75,7 +75,11 @@ Though, at such small percentages *(<5%)*, it is unlikely that these properties 
 With confirmation and tons of support from others, it was time to move on to the manufacturing stage!
 # Manufacturing
 ## Approach
-It'
+Now I'm not going to lie, this beater's geometry is a pretty complex one *(but that's how all egg beaters are like!)*. When initially brainstorming of manufacturing processes, two popular ones stuck out: wire EDM *(electrical discharge)* and CNC machining *(milling)*. Both are notable since they can both hold tight tolerances if done right. However, I opted with entirely CNC milling it over wire EDM because (1) it was more accessible and (2) was possible for a new machinist like myself.
+
+That being said, wire EDM into CNC machining would also be a good option for the shape since most of the material can be removed from three set ups *(one top and two sides)*. However, what I didn't know was that wire EDM is insanely expensive and slow for the size of our part *(~5" thick)*.
+## Process
+Luckily for us, the design of beater includes three flat sides, which makes work-holding very simple. This is because the common mill vise has two true surfaces (the fixed jaw and the )
 ## Verifying Hardness
 Make sure to sand off the surface of the part to remove the small oxidized layer. This is usually softer since the loss of carbon correlates to a softer alloy.
 
