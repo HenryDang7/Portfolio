@@ -1,6 +1,6 @@
 [Insert Hero-Shot of 3 ARES]
 # Optimizing ARES Combat Robot Weapon
-Over the course of about four months, I worked on optimizing and manufacturing the ARES Egg Beater Weapon as a part of the [MIT Combat Robotics Club](https://web.mit.edu/combatrobotics/www/index.html). This processes involved a lot of research and application of foundational principles ranging from statics to material science. It was also a great documentation exercise as I plan to streamline the manufacturing process for new members of the club learning CNC machining.
+Over the course of about four months, I worked on optimizing and manufacturing the ARES Egg Beater Weapon as a part of the [MIT Combat Robotics Club](https://web.mit.edu/combatrobotics/www/index.html). This processes involved a lot of research and application of foundational principles ranging from statics to material science of S7 tool steel. It was also a great documentation exercise as I plan to streamline the manufacturing process for new members of the club learning CNC machining.
 # Summary
 Before continuing into all of the *boring* details about this project, let's do a quick stimulating overview! If you want to know more about my thought process(es) behind my work, you can view the detailed sections [below](#the-challenge)!
 
@@ -75,11 +75,18 @@ Though, at such small percentages *(<5%)*, it is unlikely that these properties 
 With confirmation and tons of support from others, it was time to move on to the manufacturing stage!
 # Manufacturing
 ## Approach
-Now I'm not going to lie, this beater's geometry is a pretty complex one *(but that's how all egg beaters are like!)*. When initially brainstorming of manufacturing processes, two popular ones stuck out: wire EDM *(electrical discharge)* and CNC machining *(milling)*. Both are notable since they can both hold tight tolerances if done right. However, I opted with entirely CNC milling it over wire EDM because (1) it was more accessible and (2) was possible for a new machinist like myself.
+Now I'm not going to lie, this beater's geometry is a pretty complex one *(but that's how all egg beaters are like!)*. When initially brainstorming of manufacturing processes, two popular ones stuck out: wire EDM *([electrical discharge](https://en.wikipedia.org/wiki/Electrical_discharge_machining))* and CNC machining *([milling](https://www.hubs.com/knowledge-base/what-is-cnc-milling))*. Both are notable since they can both hold tight tolerances if done right. However, I opted with entirely CNC milling it over wire EDM because (1) it was more accessible and (2) was possible for a new machinist like myself *(due to the geometry discussed later)*.
 
-That being said, wire EDM into CNC machining would also be a good option for the shape since most of the material can be removed from three set ups *(one top and two sides)*. However, what I didn't know was that wire EDM is insanely expensive and slow for the size of our part *(~5" thick)*.
+That being said, wire EDM into CNC machining would also be a viable option for the shape since most of the material can be removed from three EDM set ups *(one top and two sides)*. However, what I didn't know was that wire EDM is insanely expensive and slow for the size of our part *(~5" thick cuts translates to about $100 per hour since the max speed we can go is ~4" per hour)*.
 ## Process
-Luckily for us, the design of beater includes three flat sides, which makes work-holding very simple. This is because the common mill vise has two true surfaces (the fixed jaw and the )
+Luckily for us, the design of beater was optimized for milling *([DFM](https://en.wikipedia.org/wiki/Design_for_manufacturability))*. Namely, the part includes three flat and perpendicular sides *(ideally)*, which makes work-holding for different set ups simple. This is because the common machine vise has two true surfaces *(the fixed jaw and the bed)*, meaning that it can fully constrain perfect geometries in 3D space.
+### Stock
+In order for us to leverage these surfaces, we have to ensure that the stock we use is also true/square. We bought two blocks of S7 tool steel in the smallest size possible that can accommodate our part dimensions. This ended up being a 3" x 6" x 6" block of S7 tool steel from [KeyMetals](https://keymetals.com/tool_steel/S7_Tool_Steel_Flat.html) since our part is 2.6" x 5.25" x 5.75".
+
+We then squared the stock in a manual mill using [awesome techniques](https://youtu.be/tW8HNAlUXxU?si=IiA_zrlv5ytf0bAR).
+[Insert Image of Squared Stock]
+
+### CNC Milling
 ## Verifying Hardness
 Make sure to sand off the surface of the part to remove the small oxidized layer. This is usually softer since the loss of carbon correlates to a softer alloy.
 
